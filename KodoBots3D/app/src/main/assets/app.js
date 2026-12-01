@@ -27,6 +27,137 @@
     return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   }
 
+  // Custom illustrated SVG portraits for all 4 playable 3D heroes!
+  function heroAvatarSvg(id, size) {
+    const s = size || 44;
+    if (id === 'bitik') {
+      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="url(#bgB)"/>
+        <polygon points="16,12 24,22 14,24" fill="#818cf8"/>
+        <polygon points="48,12 40,22 50,24" fill="#818cf8"/>
+        <rect x="8" y="28" width="8" height="18" rx="4" fill="#22d3ee"/>
+        <rect x="48" y="28" width="8" height="18" rx="4" fill="#22d3ee"/>
+        <rect x="14" y="18" width="36" height="30" rx="12" fill="#e0f2fe"/>
+        <rect x="18" y="23" width="28" height="18" rx="7" fill="#0f172a"/>
+        <rect x="22" y="28" width="7" height="7" rx="2" fill="#f472b6"/>
+        <rect x="35" y="28" width="7" height="7" rx="2" fill="#f472b6"/>
+        <path d="M27 38 Q32 41 37 38" stroke="#67e8f9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="32" cy="54" rx="12" ry="3.5" fill="#38bdf8" opacity="0.85"/>
+      </svg>`;
+    }
+    if (id === 'volt') {
+      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="bgV" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="url(#bgV)"/>
+        <rect x="27" y="7" width="10" height="8" rx="3" fill="#bef264"/>
+        <path d="M13 24 C13 15 21 12 32 12 C43 12 51 15 51 24 Z" fill="#fbbf24"/>
+        <rect x="11" y="22" width="42" height="5" rx="2.5" fill="#f59e0b"/>
+        <rect x="14" y="25" width="36" height="24" rx="9" fill="#34d399"/>
+        <rect x="18" y="28" width="28" height="15" rx="5" fill="#0f172a"/>
+        <rect x="22" y="33" width="8" height="5" rx="2" fill="#bef264"/>
+        <rect x="34" y="33" width="8" height="5" rx="2" fill="#bef264"/>
+        <path d="M26 45 H38" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="32" cy="54" r="4.5" fill="#1e293b" stroke="#bef264" stroke-width="2"/>
+      </svg>`;
+    }
+    if (id === 'luna') {
+      return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="url(#bgL)"/>
+        <ellipse cx="32" cy="11" rx="13" ry="3.5" fill="none" stroke="#fde047" stroke-width="2.8"/>
+        <polygon points="17,15 24,23 15,26" fill="#f472b6"/>
+        <polygon points="47,15 40,23 49,26" fill="#f472b6"/>
+        <circle cx="32" cy="34" r="17" fill="#fdf2f8"/>
+        <rect x="19" y="26" width="26" height="15" rx="7.5" fill="#1e1b4b"/>
+        <circle cx="26" cy="33" r="3.6" fill="#f0abfc"/>
+        <circle cx="38" cy="33" r="3.6" fill="#f0abfc"/>
+        <circle cx="25" cy="31.8" r="1.2" fill="#ffffff"/>
+        <circle cx="37" cy="31.8" r="1.2" fill="#ffffff"/>
+        <path d="M28 38 Q32 41 36 38" stroke="#f0abfc" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M20 53 L32 49 L44 53" stroke="#fbcfe8" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+    // Default: Pixel
+    return `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="bgP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+      <rect width="64" height="64" rx="18" fill="url(#bgP)"/>
+      <rect x="30" y="11" width="4" height="9" rx="2" fill="#fed7aa"/>
+      <circle cx="32" cy="10" r="4.5" fill="#fef08a"/>
+      <rect x="9" y="25" width="7" height="16" rx="3.5" fill="#ea580c"/>
+      <rect x="48" y="25" width="7" height="16" rx="3.5" fill="#ea580c"/>
+      <rect x="14" y="18" width="36" height="30" rx="11" fill="#f8fafc"/>
+      <rect x="18" y="23" width="28" height="18" rx="6.5" fill="#0f172a"/>
+      <circle cx="26" cy="31.5" r="3.8" fill="#38bdf8"/>
+      <circle cx="38" cy="31.5" r="3.8" fill="#38bdf8"/>
+      <path d="M27 37.5 Q32 41 37 37.5" stroke="#67e8f9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <rect x="23" y="50" width="18" height="6" rx="3" fill="#334155"/>
+      <circle cx="32" cy="53" r="2.2" fill="#38bdf8"/>
+    </svg>`;
+  }
+
+  // Interactive button-clicking tutorial definitions for every new element & concept!
+  const GUIDED_TUTORIALS = {
+    0: [
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'ОБУЧЕНИЕ · ШАГ 1/4', title: 'Сделай первый шаг!', text: 'Нажми на подсвеченную кнопку «Вперёд» внизу — робот запомнит первую команду.' },
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'ОБУЧЕНИЕ · ШАГ 2/4', title: 'Ещё один шаг вперёд!', text: 'До золотого портала 2 клетки. Нажми «Вперёд» ещё раз!' },
+      { sel: '#tabCode', event: 'scope:code', tag: 'ОБУЧЕНИЕ · ШАГ 3/4', title: 'Настоящий код Python!', text: 'Нажми «</> Python», чтобы увидеть, как твои блоки выглядят на языке программирования Python!' },
+      { sel: '#runBtn', event: 'run', tag: 'ОБУЧЕНИЕ · ШАГ 4/4', title: 'Оживи программу!', text: 'Жми синюю кнопку «▶ Запустить» — робот выполнит твои команды и откроет портал!' },
+    ],
+    1: [
+      { sel: '[data-code="P"]', event: 'cmd:P', tag: 'НОВЫЙ ЭЛЕМЕНТ · МОДУЛЬ', title: 'Почини солнечный модуль!', text: 'Прямо перед роботом сломанный модуль. Нажми «Починить» — команда действует на клетку впереди.' },
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'ОБУЧЕНИЕ · ШАГ 2/4', title: 'Шагни на модуль', text: 'После починки модуль можно пройти насквозь! Нажми «Вперёд».' },
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'ОБУЧЕНИЕ · ШАГ 3/4', title: 'К золотому порталу', text: 'Нажми «Вперёд» ещё раз, чтобы добраться до финиша.' },
+      { sel: '#runBtn', event: 'run', tag: 'ОБУЧЕНИЕ · ШАГ 4/4', title: 'Запускай!', text: 'Нажми «▶ Запустить» и посмотри на ремонтный луч!' },
+    ],
+    2: [
+      { sel: '[data-code="C"]', event: 'cmd:C', tag: 'НОВЫЙ ЭЛЕМЕНТ · КРИСТАЛЛ', title: 'Собери энергокристалл!', text: 'Перед тобой розовый кристалл. Нажми «Собрать», чтобы забрать его с клетки впереди.' },
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'ОБУЧЕНИЕ · ШАГ 2/2', title: 'Путь свободен!', text: 'Нажми «Вперёд», а дальше почини модуль и дойди до портала самостоятельно!' },
+    ],
+    3: [
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'НОВЫЙ ЭЛЕМЕНТ · ПОВОРОТ', title: 'Дойди до угла', text: 'Нажми «Вперёд» два раза, чтобы дойти до поворота платформы.' },
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'ОБУЧЕНИЕ · ШАГ 2/3', title: 'Ещё шаг к углу', text: 'Нажми «Вперёд» второй раз.' },
+      { sel: '[data-code="R"]', event: 'cmd:R', tag: 'ОБУЧЕНИЕ · ШАГ 3/3', title: 'Поворот направо!', text: 'Нажми «Направо» — робот повернётся на месте к кристаллу и порталу. Заверши маршрут сам!' },
+    ],
+    6: [
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'НОВЫЙ ЭЛЕМЕНТ · ПРОВАЛ', title: 'Подойди к краю', text: 'Впереди пропасть! Сначала нажми «Вперёд», чтобы подойти к краю.' },
+      { sel: '[data-code="J"]', event: 'cmd:J', tag: 'НОВАЯ КОМАНДА · ПРЫЖОК', title: 'Перепрыгни разлом!', text: 'Нажми «Прыжок» — робот перелетит сразу через 1 клетку на платформу!' },
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'ОБУЧЕНИЕ · ШАГ 3/4', title: 'Финальный шаг', text: 'Нажми «Вперёд», чтобы войти в портал.' },
+      { sel: '#runBtn', event: 'run', tag: 'ОБУЧЕНИЕ · ШАГ 4/4', title: 'Полёт!', text: 'Нажми «▶ Запустить» и посмотри на космический прыжок!' },
+    ],
+    8: [
+      { sel: '[data-code="loop"]', event: 'open:loop', tag: 'НОВАЯ КОМАНДА · ЦИКЛ', title: 'Собери свой первый Повтор!', text: 'Нажми «Повтор» — внутри укажи 3 раза и добавь одну ступеньку: Вперёд, Вперёд, Направо, Вперёд, Вперёд, Налево!' },
+    ],
+    12: [
+      { sel: '#stepBtn', event: 'step', tag: 'НОВАЯ МЕХАНИКА · ОТЛАДКА', title: 'Найди баг по шагам!', text: 'В заготовке спрятана ошибка. Нажми кнопку «▷» (один шаг), чтобы отследить, где робот остановится, а затем нажми на блок «Повтор» в списке и исправь число!' },
+    ],
+    18: [
+      { sel: '#tabFn1', event: 'scope:fn1', tag: 'НОВЫЙ ЭЛЕМЕНТ · ФУНКЦИЯ F1', title: 'Создай свою команду F1!', text: 'Нажми вкладку «ƒ F1» — там ты запишешь мини-программу для одного отсека.' },
+      { sel: '[data-code="C"]', event: 'cmd:C', tag: 'ФУНКЦИЯ F1 · ШАГ 2/3', title: 'Наполни функцию F1', text: 'Собери внутри F1: Собрать → Вперёд → Починить → Вперёд. Начни с кнопки «Собрать»!' },
+      { sel: '#tabMain', event: 'scope:main', tag: 'ФУНКЦИЯ F1 · ШАГ 3/3', title: 'Вернись в «Блоки»', text: 'Когда закончишь собирать F1 (4 команды), нажми «Блоки» и вызывай там «F1()»!' },
+    ],
+    22: [
+      { sel: '#tabFn2', event: 'scope:fn2', tag: 'НОВЫЙ ЭЛЕМЕНТ · ФУНКЦИЯ F2', title: 'Вторая подпрограмма F2!', text: 'Нажми «ƒ F2» — в F1 запиши уборку отсека, а в F2 — перепрыгивание на следующую платформу!' },
+    ],
+    24: [
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'НОВЫЙ ЭЛЕМЕНТ · ТЕЛЕПОРТ', title: 'Квантовый телепорт!', text: 'Нажми «Вперёд»! Шагнув на фиолетовый диск, робот мгновенно перенесётся на второй телепорт, сохранив направление!' },
+    ],
+    30: [
+      { sel: '.robot-tab.r1', event: 'robot:1', tag: 'НОВЫЙ ГЕРОЙ · 2 РОБОТА', title: 'Переключись на Битика!', text: 'На этой станции работают двое! Нажми вкладку «2 · Битик», чтобы увидеть его программу, а потом запрограммируй обоих!' },
+    ],
+    32: [
+      { sel: '[data-code="F"]', event: 'cmd:F', tag: 'НОВЫЙ ЭЛЕМЕНТ · ПУЛЬТ И ЛАЗЕР', title: 'Встань на пульт ⚡', text: 'Сначала шагни Пикселем на жёлтый пульт ⚡ — нажми «Вперёд»!' },
+      { sel: '[data-code="U"]', event: 'cmd:U', tag: 'НОВАЯ КОМАНДА · СИГНАЛ', title: 'Отключи лазерные ворота!', text: 'Нажми «Сигнал» — Пиксель пошлёт энергетический луч и откроет путь Битику!' },
+    ],
+    36: [
+      { sel: '.robot-tab.r2', event: 'robot:2', tag: 'НОВЫЙ ГЕРОЙ · 3 РОБОТА', title: 'Встречай инженера Вольта!', text: 'Нажми «3 · Вольт», чтобы посмотреть вкладку третьего героя с зелёным порталом!' },
+    ],
+    37: [
+      { sel: '#variantBtn', event: 'variant', tag: 'НОВЫЙ ЭЛЕМЕНТ · 2 КАРТЫ', title: 'Проверь вторую карту!', text: 'Нажми «🔀 Карта 1 / 2» — смотри, как кристаллы и модули меняются местами! Обычный код тут не справится.' },
+      { sel: '[data-code="loop"]', event: 'open:loop', tag: 'НОВАЯ КОМАНДА · «ЕСЛИ…»', title: 'Добавь умный датчик!', text: 'Нажми «Повтор» (4 раза), а внутри нажми «Если…»: если кристалл → Собрать, иначе → Починить!' },
+    ],
+  };
+
   function esc(str) {
     return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
@@ -186,6 +317,9 @@
   let testing = false;
   let brush = '.';
   let workshopMenuOpen = false;
+  let workshopHistory = [];
+  let navPadOpen = false;
+  let tutStep = 0;
   let mapVariant = 0;
 
   // Support up to 3 robots!
@@ -312,6 +446,7 @@
     fn2s = [[], [], []];
     hintStage = 0;
     coachDismissed = false;
+    tutStep = 0;
 
     const biome = L.BIOMES[level.biome] || L.BIOMES[0];
     Audio.setMood(biome.musicMood);
@@ -401,12 +536,13 @@
     rTabs.classList.toggle('hidden', cnt <= 1);
     if (cnt > 1) {
       rTabs.replaceChildren();
+      const skinIds = ['pixel', 'bitik', 'volt'];
       for (let idx = 0; idx < cnt; idx++) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = `robot-tab r${idx}` + (activeRobot === idx ? ' active' : '');
         b.disabled = running || !!anim;
-        b.textContent = `${idx + 1} · ${E.ROBOT_NAMES[idx]}${progress[idx].done ? ' ✓' : ''}`;
+        b.innerHTML = `<span class="hero-mini-ava">${heroAvatarSvg(skinIds[idx], 20)}</span><span>${idx + 1} · ${E.ROBOT_NAMES[idx]}${progress[idx].done ? ' ✓' : ''}</span>`;
         b.onclick = () => switchRobot(idx);
         rTabs.append(b);
       }
@@ -501,21 +637,86 @@
     });
   }
 
+  function clearTutorialHighlight() {
+    document.querySelectorAll('.tutorial-target').forEach((el) => el.classList.remove('tutorial-target'));
+  }
+
+  function advanceTutorial(eventName) {
+    if (builder || coachDismissed) return;
+    const steps = GUIDED_TUTORIALS[levelIndex];
+    if (!steps || tutStep >= steps.length) return;
+    const cur = steps[tutStep];
+    if (cur.event === eventName) {
+      tutStep++;
+      if (tutStep >= steps.length) {
+        coachDismissed = true;
+      }
+      renderCoach();
+    }
+  }
+
   function renderCoach() {
+    clearTutorialHighlight();
     const card = $('coachCard');
-    if (builder || coachDismissed || running || completed || !level.coach) {
+    if (builder || coachDismissed || running || completed) {
       card.classList.add('hidden');
       return;
     }
-    if (save.stars[levelIndex] > 0 && levelIndex !== 0) {
+
+    const steps = GUIDED_TUTORIALS[levelIndex];
+    const hasGuided = steps && tutStep < steps.length && (save.stars[levelIndex] === 0 || levelIndex === 0);
+
+    if (hasGuided) {
+      const st = steps[tutStep];
+      const avaId = isTeam() ? ['pixel', 'bitik', 'volt'][activeRobot] : save.heroSkin;
+      card.classList.remove('hidden');
+      card.innerHTML = `
+        <button class="coach-close" type="button" aria-label="Скрыть">×</button>
+        <div class="coach-avatar" aria-hidden="true">${heroAvatarSvg(avaId, 40)}</div>
+        <div style="flex:1;min-width:0">
+          <div class="coach-tag">${esc(st.tag)}</div>
+          <strong>${esc(st.title)}</strong>
+          <p>${esc(st.text)}</p>
+          <div class="coach-step-row">
+            <span class="coach-progress">Шаг ${tutStep + 1} из ${steps.length}</span>
+            <button class="coach-skip" type="button">Пропустить</button>
+          </div>
+        </div>
+      `;
+      const dismiss = () => {
+        coachDismissed = true;
+        clearTutorialHighlight();
+        card.classList.add('hidden');
+      };
+      card.querySelector('.coach-close').onclick = dismiss;
+      card.querySelector('.coach-skip').onclick = dismiss;
+
+      // Spotlight the exact button to click!
+      if (st.sel) {
+        requestAnimationFrame(() => {
+          const target = document.querySelector(st.sel);
+          if (target && !target.classList.contains('hidden')) {
+            target.classList.add('tutorial-target');
+            const scrollParent = $('codeScrollBody');
+            if (scrollParent && scrollParent.contains(target)) {
+              target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          }
+        });
+      }
+      return;
+    }
+
+    if (!level.coach || (save.stars[levelIndex] > 0 && levelIndex !== 0)) {
       card.classList.add('hidden');
       return;
     }
     const [tag, title, text] = level.coach;
+    const avaId = isTeam() ? ['pixel', 'bitik', 'volt'][activeRobot] : save.heroSkin;
     card.classList.remove('hidden');
     card.innerHTML = `
       <button class="coach-close" type="button" aria-label="Скрыть">×</button>
-      <div class="coach-avatar" aria-hidden="true">🤖</div>
+      <div class="coach-avatar" aria-hidden="true">${heroAvatarSvg(avaId, 40)}</div>
       <div>
         <div class="coach-tag">${esc(tag)}</div>
         <strong>${esc(title)}</strong>
@@ -678,8 +879,8 @@
           editorScope = 'main';
           renderScopeTabs();
         }
-        if (code === 'loop') openLoopModal(null);
-        else if (code === 'if') openIfModal(null);
+        if (code === 'loop') { advanceTutorial('open:loop'); openLoopModal(null); }
+        else if (code === 'if') { advanceTutorial('open:if'); openIfModal(null); }
         else addBlock(code);
       };
       pal.append(b);
@@ -749,6 +950,7 @@
     currentList().push(node);
     Audio.fx('click');
     afterEdit();
+    if (typeof node === 'string') advanceTutorial('cmd:' + node);
   }
 
   function afterEdit() {
@@ -774,6 +976,7 @@
     renderWorkspace();
     renderPalette();
     syncControls();
+    advanceTutorial('robot:' + idx);
     setStatus(
       progress[idx].done ? 'success' : 'ready',
       progress[idx].done
@@ -987,7 +1190,9 @@
       progress[activeRobot].pointer = 0;
     }
 
+    advanceTutorial('run');
     coachDismissed = true;
+    clearTutorialHighlight();
     $('coachCard').classList.add('hidden');
     running = true;
     stepping = false;
@@ -1022,7 +1227,9 @@
       progress[activeRobot].pointer = 0;
     }
     stepping = true;
+    advanceTutorial('step');
     coachDismissed = true;
+    clearTutorialHighlight();
     $('coachCard').classList.add('hidden');
     syncControls();
 
@@ -1157,7 +1364,7 @@
     };
   }
 
-  // Hangar of 4 Heroes Modal!
+  // Hangar of 4 Heroes Modal with Custom SVG Robot Portraits!
   function openHangarModal() {
     showModal(`
       <div class="m-eyebrow">АНГАР РОБОТОВ · 4 ГЕРОЯ</div>
@@ -1167,7 +1374,7 @@
         ${L.CHARACTERS.map((c) => `
           <button type="button" class="hero-card ${save.heroSkin === c.id ? 'selected' : ''}" data-hero="${c.id}" style="--hero-col:${c.color}">
             <div style="display:flex;align-items:center;gap:10px">
-              <div class="hero-dot">${c.emoji}</div>
+              <div class="hero-avatar-box">${heroAvatarSvg(c.id, 48)}</div>
               <div>
                 <b style="font-size:15px;display:block">${esc(c.name)}</b>
                 <small style="color:#475569;font-size:11px">${esc(c.role)}</small>
@@ -1189,7 +1396,7 @@
         Audio.fx('chirp');
         unlockBadge('hero');
         updateLandingUI();
-        if (!builder && !isTeam()) renderWorkspace();
+        if (!builder && !isTeam()) { renderWorkspace(); renderCoach(); }
         openHangarModal();
         const ch = L.CHARACTERS.find((x) => x.id === save.heroSkin);
         if (ch) toast(`🛸 Выбран герой: ${ch.name}!`);
@@ -1652,7 +1859,7 @@
     bindToggle('sHap', 'haptics');
     bindToggle('sUnlock', 'unlockAll');
     $('sVol').oninput = (e) => { s.volume = Number(e.target.value) / 100; Audio.configure(s); persist(); };
-    $('sSpeed').onchange = (e) => { s.speed = Number(e.target.value); persist(); };
+    $('sSpeed').onchange = (e) => { s.speed = Number(e.target.value); syncSpeedQuickBtn(); persist(); };
     $('sDone').onclick = closeModal;
     $('sReset').onclick = () => {
       showModal(`
@@ -1678,15 +1885,18 @@
     };
   }
 
-  // ==================== 3D STATION WORKSHOP ====================
+  // ==================== 3D STATION WORKSHOP (UP TO 24x24, ROTATE, ERASE, DROPDOWNS, NATIVE SHARE) ====================
+  const WORKSHOP_SIZES = [8, 12, 16, 20, 24];
+
   function newWorkshopLevel(size, biomeIdx) {
-    const n = size || 8;
+    const n = size || 12;
     return {
       name: 'Моя космическая станция',
       desc: 'Авторский 3D-уровень',
       biome: biomeIdx || 0,
       allowed: ['F', 'L', 'R', 'P', 'C', 'J', 'U', 'F1', 'F2', 'loop', 'if'],
       start: { x: 1, z: n - 2, d: 0 },
+      rotations: {},
       grid: Array.from({ length: n }, (_, z) =>
         Array.from({ length: n }, (_, x) =>
           x === 0 || z === 0 || x === n - 1 || z === n - 1 ? 'W' : x === n - 2 && z === 1 ? 'B' : '.'
@@ -1695,6 +1905,32 @@
       model: [],
       maxBlocks: 64,
     };
+  }
+
+  function pushWorkshopUndo() {
+    workshopHistory.push({
+      grid: E.clone(level.grid),
+      start: E.clone(level.start),
+      rotations: E.clone(level.rotations || {}),
+    });
+    if (workshopHistory.length > 25) workshopHistory.shift();
+  }
+
+  function undoWorkshopEdit() {
+    if (!workshopHistory.length) { toast('Нет действий для отмены.'); return; }
+    const snap = workshopHistory.pop();
+    level.grid = snap.grid;
+    level.start = snap.start;
+    level.rotations = snap.rotations;
+    save.custom = E.clone(level);
+    persist();
+    resetWorld();
+    Audio.fx('click');
+  }
+
+  function setNavPad(open) {
+    navPadOpen = !!open;
+    $('navPad')?.classList.toggle('hidden', !navPadOpen);
   }
 
   function closeStagePopovers() {
@@ -1724,10 +1960,9 @@
     if (!card) return;
     const isCompact = window.matchMedia('(max-width: 1024px)').matches;
     if (isCompact) {
-      const targetParent = document.querySelector('.code-panel');
-      const header = targetParent?.querySelector('.editor-header');
-      if (targetParent && header && card.parentElement !== targetParent) {
-        targetParent.insertBefore(card, header);
+      const scrollBody = $('codeScrollBody');
+      if (scrollBody && card.parentElement !== scrollBody) {
+        scrollBody.insertBefore(card, scrollBody.firstChild);
       }
     } else {
       const stage = $('stagePanel');
@@ -1744,9 +1979,11 @@
     builder = true;
     testing = false;
     workshopMenuOpen = false;
+    workshopHistory = [];
     activeRobot = 0;
     editorScope = 'main';
-    level = save.custom ? E.clone(save.custom) : newWorkshopLevel(8, 0);
+    level = save.custom ? E.clone(save.custom) : newWorkshopLevel(12, 0);
+    if (!level.rotations) level.rotations = {};
     programs = [[], [], []];
     fn1s = [[], [], []];
     fn2s = [[], [], []];
@@ -1754,7 +1991,7 @@
     resetWorld();
     renderAll();
     renderWorkshopTools();
-    toast('Нажми «Кисть ▾» внизу справа, чтобы выбрать элемент, затем тапай по клеткам!');
+    toast('Нажми «🎨 Кисть ▾» справа внизу: выбирай элементы, поворот, ластик, мир и поле до 24×24!');
   }
 
   function renderWorkshopTools() {
@@ -1772,18 +2009,18 @@
       ['X', '🚧 Лазер'],
       ['B', '◎ Портал'],
       ['start', '🤖 Старт'],
+      ['rotate', '🔄 Повернуть'],
+      ['erase', '🧹 Ластик'],
     ];
     const currentBrushLabel = (brushes.find(([v]) => v === brush) || brushes[0])[1];
-    const bm = L.BIOMES[level.biome] || L.BIOMES[0];
 
-    // Popover catalog (only visible when expanded — never covers 3D station while painting!)
     if (workshopMenuOpen) {
       const pop = document.createElement('div');
       pop.className = 'ws-popover';
 
       const head = document.createElement('div');
       head.className = 'ws-pop-head';
-      head.innerHTML = '<span>🎨 Элементы станции</span>';
+      head.innerHTML = '<span>🎨 Конструктор станции</span>';
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'ws-pop-close';
@@ -1805,30 +2042,32 @@
           workshopMenuOpen = false;
           Audio.fx('click');
           renderWorkshopTools();
+          if (v === 'rotate') toast('Нажимай на лазеры, пульты, порталы, скалы или старт, чтобы повернуть их на 90°!');
+          else if (v === 'erase') toast('Ластик: 1 нажатие удаляет объект, 2-е превращает палубу в космос!');
         };
         grid.append(b);
       });
       pop.append(grid);
 
-      const tools = document.createElement('div');
-      tools.className = 'ws-tools-grid';
+      // Dropdown Selects for World (8 Biomes) and Map Size (8x8 .. 24x24)!
+      const selects = document.createElement('div');
+      selects.className = 'ws-selects';
 
-      const rot = document.createElement('button');
-      rot.type = 'button';
-      rot.textContent = '↻ Поворот старта';
-      rot.onclick = () => {
-        level.start.d = (level.start.d + 1) % 4;
-        save.custom = E.clone(level);
-        persist();
-        resetWorld();
-        Audio.fx('click');
-      };
-
-      const bioBtn = document.createElement('button');
-      bioBtn.type = 'button';
-      bioBtn.textContent = `${bm.icon} Мир: ${bm.short}`;
-      bioBtn.onclick = () => {
-        level.biome = ((level.biome || 0) + 1) % L.BIOMES.length;
+      const worldWrap = document.createElement('div');
+      worldWrap.className = 'ws-field';
+      worldWrap.innerHTML = '<label for="wsBiomeSelect">Мир (биом)</label>';
+      const biomeSel = document.createElement('select');
+      biomeSel.id = 'wsBiomeSelect';
+      biomeSel.className = 'ws-select';
+      L.BIOMES.forEach((bm, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${bm.icon} ${bm.short}`;
+        if ((level.biome || 0) === idx) opt.selected = true;
+        biomeSel.append(opt);
+      });
+      biomeSel.onchange = (e) => {
+        level.biome = Number(e.target.value);
         save.custom = E.clone(level);
         persist();
         Audio.setMood(L.BIOMES[level.biome].musicMood);
@@ -1836,13 +2075,26 @@
         renderWorkshopTools();
         toast(`Мир: ${L.BIOMES[level.biome].name}`);
       };
+      worldWrap.append(biomeSel);
 
-      const sz = document.createElement('button');
-      sz.type = 'button';
-      sz.textContent = `📐 Поле ${level.grid.length}×${level.grid.length}`;
-      sz.onclick = () => {
-        const next = level.grid.length === 8 ? 10 : level.grid.length === 10 ? 12 : 8;
+      const sizeWrap = document.createElement('div');
+      sizeWrap.className = 'ws-field';
+      sizeWrap.innerHTML = '<label for="wsSizeSelect">Размер поля</label>';
+      const sizeSel = document.createElement('select');
+      sizeSel.id = 'wsSizeSelect';
+      sizeSel.className = 'ws-select';
+      WORKSHOP_SIZES.forEach((n) => {
+        const opt = document.createElement('option');
+        opt.value = String(n);
+        const tag = n <= 8 ? 'мини' : n <= 12 ? 'среднее' : n <= 16 ? 'большое' : n <= 20 ? 'огромное' : 'мега';
+        opt.textContent = `${n}×${n} (${tag})`;
+        if (level.grid.length === n) opt.selected = true;
+        sizeSel.append(opt);
+      });
+      sizeSel.onchange = (e) => {
+        const next = Number(e.target.value);
         level = newWorkshopLevel(next, level.biome);
+        workshopHistory = [];
         save.custom = E.clone(level);
         persist();
         programs = [[], [], []];
@@ -1851,21 +2103,57 @@
         resetWorld();
         renderAll();
         renderWorkshopTools();
+        toast(`Поле ${next}×${next} создано! Используй 🧭 для навигации по большой карте.`);
+      };
+      sizeWrap.append(sizeSel);
+
+      selects.append(worldWrap, sizeWrap);
+      pop.append(selects);
+
+      // Quick helper buttons
+      const qActs = document.createElement('div');
+      qActs.className = 'ws-quick-actions';
+
+      const undoMap = document.createElement('button');
+      undoMap.type = 'button';
+      undoMap.textContent = '↩ Отмена';
+      undoMap.onclick = () => undoWorkshopEdit();
+
+      const fillDeck = document.createElement('button');
+      fillDeck.type = 'button';
+      fillDeck.textContent = '🟦 Очистить';
+      fillDeck.onclick = () => {
+        pushWorkshopUndo();
+        const n = level.grid.length;
+        level = newWorkshopLevel(n, level.biome);
+        save.custom = E.clone(level);
+        persist();
+        resetWorld();
+        Audio.fx('click');
+        toast('Поле очищено до ровной палубы!');
       };
 
       const share = document.createElement('button');
       share.type = 'button';
-      share.textContent = '📤 Код карты';
+      share.textContent = '📤 Поделиться';
       share.onclick = () => { workshopMenuOpen = false; renderWorkshopTools(); openWorkshopShare(); };
 
-      tools.append(rot, bioBtn, sz, share);
-      pop.append(tools);
+      qActs.append(undoMap, fillDeck, share);
+      pop.append(qActs);
       bar.append(pop);
     }
 
-    // Compact floating trigger bar (takes minimal corner space!)
+    // Compact floating corner bar (leaves 95%+ of 3D world completely open!)
     const row = document.createElement('div');
     row.className = 'ws-trigger-row';
+
+    const quickNav = document.createElement('button');
+    quickNav.type = 'button';
+    quickNav.className = 'ws-mini-btn';
+    quickNav.title = 'Показать/скрыть навигацию по карте';
+    quickNav.setAttribute('aria-label', 'Навигация по карте');
+    quickNav.textContent = '🧭';
+    quickNav.onclick = () => { setNavPad(!navPadOpen); Audio.fx('click'); };
 
     const quickRot = document.createElement('button');
     quickRot.type = 'button';
@@ -1874,6 +2162,7 @@
     quickRot.setAttribute('aria-label', 'Повернуть старт робота');
     quickRot.textContent = '↻';
     quickRot.onclick = () => {
+      pushWorkshopUndo();
       level.start.d = (level.start.d + 1) % 4;
       save.custom = E.clone(level);
       persist();
@@ -1895,26 +2184,74 @@
       renderWorkshopTools();
     };
 
-    row.append(quickRot, togglePill);
+    row.append(quickNav, quickRot, togglePill);
     bar.append(row);
   }
 
   function paintTile(gx, gz) {
     if (!builder || testing) return;
+    if (!level.rotations) level.rotations = {};
+    const key = `${gx},${gz}`;
+
+    if (brush === 'rotate') {
+      if (level.start.x === gx && level.start.z === gz) {
+        pushWorkshopUndo();
+        level.start.d = (level.start.d + 1) % 4;
+        save.custom = E.clone(level);
+        persist();
+        resetWorld();
+        Audio.fx('turn');
+        return;
+      }
+      const cur = level.grid[gz][gx];
+      if (['X', 'K', 'B', 'R'].includes(cur)) {
+        pushWorkshopUndo();
+        level.rotations[key] = ((level.rotations[key] || 0) + 1) % 4;
+        save.custom = E.clone(level);
+        persist();
+        resetWorld();
+        Audio.fx('turn');
+        return;
+      }
+      toast('Повернуть можно: Лазер 🚧, Пульт ⚡, Портал ◎, Скалу 🪨 и Старт 🤖.');
+      return;
+    }
+
+    if (brush === 'erase') {
+      if (level.start.x === gx && level.start.z === gz) { toast('Старт нельзя удалить — перенеси его кистью «Старт».'); return; }
+      if (level.grid[gz][gx] === 'B') { toast('Портал нельзя удалить — перенеси его кистью «Портал».'); return; }
+      pushWorkshopUndo();
+      delete level.rotations[key];
+      level.grid[gz][gx] = level.grid[gz][gx] === '.' ? 'W' : '.';
+      save.custom = E.clone(level);
+      persist();
+      resetWorld();
+      Audio.fx('click');
+      return;
+    }
+
     if (brush === 'start') {
       if (level.grid[gz][gx] !== '.') { toast('Старт можно ставить только на свободную палубу.'); return; }
+      pushWorkshopUndo();
       level.start = { x: gx, z: gz, d: level.start.d };
     } else {
       if (level.start.x === gx && level.start.z === gz) { toast('Сначала перенеси старт на другую клетку.'); return; }
       if (level.grid[gz][gx] === 'B' && brush !== 'B') { toast('На станции должен оставаться один портал!'); return; }
-      if (brush === 'B') level.grid = level.grid.map((row) => row.map((t) => (t === 'B' ? '.' : t)));
       if (brush === 'T') {
         const tCount = level.grid.flat().filter((t) => t === 'T').length;
         if (tCount >= 2 && level.grid[gz][gx] !== 'T') {
-          toast('Телепортов может быть только пара (2 штуки). Убери лишний сначала!');
+          toast('Телепортов может быть только пара (2 штуки). Убери лишний ластиком!');
           return;
         }
       }
+      pushWorkshopUndo();
+      if (brush === 'B') {
+        level.grid = level.grid.map((row, rz) => row.map((t, rx) => {
+          if (t === 'B') delete level.rotations[`${rx},${rz}`];
+          return t === 'B' ? '.' : t;
+        }));
+      }
+      delete level.rotations[key];
       level.grid[gz][gx] = brush;
     }
     save.custom = E.clone(level);
@@ -1923,27 +2260,121 @@
     Audio.fx('click');
   }
 
+  // Compact RLE encoder/decoder so even 24x24 stations share cleanly in chat!
+  function encodeGridRle(grid) {
+    const flat = grid.map((r) => r.join('')).join('');
+    let out = '';
+    for (let i = 0; i < flat.length;) {
+      let j = i + 1;
+      while (j < flat.length && flat[j] === flat[i]) j++;
+      const cnt = j - i;
+      out += cnt > 1 ? String(cnt) + flat[i] : flat[i];
+      i = j;
+    }
+    return out;
+  }
+
+  function decodeGridRle(rle, n) {
+    let flat = '';
+    const re = /(\d*)([.WCSRTKXB])/g;
+    let m;
+    while ((m = re.exec(rle)) !== null) {
+      flat += m[2].repeat(m[1] ? Number(m[1]) : 1);
+    }
+    if (flat.length !== n * n) throw new Error('Bad RLE length');
+    const grid = [];
+    for (let z = 0; z < n; z++) grid.push(flat.slice(z * n, (z + 1) * n).split(''));
+    return grid;
+  }
+
   function openWorkshopShare() {
-    const code = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 2, biome: level.biome || 0, start: level.start, grid: level.grid }))));
+    const payload = {
+      v: 3,
+      n: level.grid.length,
+      b: level.biome || 0,
+      s: [level.start.x, level.start.z, level.start.d],
+      r: level.rotations || {},
+      g: encodeGridRle(level.grid),
+    };
+    const code = 'KODO3:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const bm = L.BIOMES[level.biome] || L.BIOMES[0];
+    const shareMessage = `🤖 Попробуй пройти мою 3D-станцию в КодоБоты 3D! (${bm.icon} ${bm.name}, поле ${level.grid.length}×${level.grid.length})\n\nСкопируй этот код и вставь в Мастерской → «Загрузить станцию»:\n${code}`;
+
     showModal(`
-      <div class="m-eyebrow">МАСТЕРСКАЯ · ОБМЕН СТАНЦИЯМИ</div>
-      <h2 id="modalTitle">Код твоей станции</h2>
-      <p>Скопируй код другу или вставь чужой код ниже:</p>
+      <div class="m-eyebrow">МАСТЕРСКАЯ · ПОДЕЛИТЬСЯ СТАНЦИЕЙ</div>
+      <h2 id="modalTitle">Отправь станцию друзьям!</h2>
+      <p>Выбери приложение (Telegram, WhatsApp, Discord или любое другое) — друг вставит код и сможет пройти твой уровень!</p>
+      <div class="share-apps-grid">
+        <button id="wsShareNative" class="share-native-btn" type="button">📤 Поделиться (Telegram, WhatsApp, Discord…)</button>
+        <button id="wsShareTg" class="share-tg" type="button">✈ Telegram</button>
+        <button id="wsShareWa" class="share-wa" type="button">💬 WhatsApp</button>
+      </div>
+      <label for="wsCode" style="font-size:12px;font-weight:700;color:#475569">Код станции (можно вставить чужой код сюда):</label>
       <textarea id="wsCode" class="code-textarea">${code}</textarea>
       <div class="modal-actions">
-        <button id="wsCopy" type="button">Копировать</button>
-        <button id="wsLoad" class="btn-primary" type="button">Загрузить станцию</button>
+        <button id="wsCopy" type="button">📋 Копировать</button>
+        <button id="wsLoad" class="btn-primary" type="button">📥 Загрузить станцию</button>
       </div>
     `);
+
+    $('wsShareNative').onclick = async () => {
+      if (window.AndroidShare && typeof window.AndroidShare.shareText === 'function') {
+        window.AndroidShare.shareText('КодоБоты 3D — Код станции', shareMessage);
+        return;
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'КодоБоты 3D — Моя станция', text: shareMessage });
+          return;
+        } catch (e) {}
+      }
+      try {
+        await navigator.clipboard.writeText(shareMessage);
+        toast('Текст с кодом скопирован — вставь в Telegram, WhatsApp или Discord!');
+      } catch (e) {
+        $('wsCode').select();
+        toast('Код выделен — скопируй и отправь другу!');
+      }
+    };
+
+    $('wsShareTg').onclick = () => {
+      const url = 'https://t.me/share/url?url=' + encodeURIComponent('КодоБоты 3D') + '&text=' + encodeURIComponent(shareMessage);
+      window.open(url, '_blank');
+    };
+
+    $('wsShareWa').onclick = () => {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(shareMessage);
+      window.open(url, '_blank');
+    };
+
     $('wsCopy').onclick = async () => {
-      try { await navigator.clipboard.writeText($('wsCode').value); toast('Код станции скопирован!'); }
+      try { await navigator.clipboard.writeText($('wsCode').value.trim()); toast('Код станции скопирован!'); }
       catch (e) { $('wsCode').select(); toast('Код выделен — скопируй его.'); }
     };
+
     $('wsLoad').onclick = () => {
       try {
-        const raw = JSON.parse(decodeURIComponent(escape(atob($('wsCode').value.trim()))));
-        if (!Array.isArray(raw.grid) || raw.grid.length < 5 || raw.grid.length > 14 || !raw.start) throw new Error();
-        level = { ...newWorkshopLevel(raw.grid.length, raw.biome || 0), start: raw.start, grid: raw.grid };
+        let txt = $('wsCode').value.trim();
+        const kodoMatch = txt.match(/KODO3:[A-Za-z0-9+/=]+/);
+        if (kodoMatch) txt = kodoMatch[0];
+        let loaded = null;
+        if (txt.startsWith('KODO3:')) {
+          const raw = JSON.parse(decodeURIComponent(escape(atob(txt.slice(6)))));
+          if (!raw.n || raw.n < 6 || raw.n > 24 || !raw.g || !Array.isArray(raw.s)) throw new Error();
+          const grid = decodeGridRle(raw.g, raw.n);
+          loaded = {
+            ...newWorkshopLevel(raw.n, raw.b || 0),
+            start: { x: raw.s[0], z: raw.s[1], d: raw.s[2] || 0 },
+            rotations: raw.r || {},
+            grid,
+          };
+        } else {
+          const raw = JSON.parse(decodeURIComponent(escape(atob(txt))));
+          if (!Array.isArray(raw.grid) || raw.grid.length < 5 || raw.grid.length > 24 || !raw.start) throw new Error();
+          loaded = { ...newWorkshopLevel(raw.grid.length, raw.biome || 0), start: raw.start, rotations: raw.rotations || {}, grid: raw.grid };
+        }
+        level = loaded;
+        workshopHistory = [];
         save.custom = E.clone(level);
         persist();
         programs = [[], [], []];
@@ -1954,9 +2385,9 @@
         renderAll();
         renderWorkshopTools();
         closeModal();
-        toast('Станция загружена!');
+        toast(`Станция ${level.grid.length}×${level.grid.length} загружена!`);
       } catch (e) {
-        toast('Не удалось прочитать код станции.');
+        toast('Не удалось прочитать код станции. Проверь, что скопирован весь код.');
       }
     };
   }
@@ -1975,6 +2406,12 @@
     $('startBtnSub').textContent = `Станция ${nextIdx + 1} · ${nextBm.icon} ${nextLv.name}`;
     $('landingMapSub').textContent = `${done} / ${L.LEVELS.length} пройдено`;
     $('landingHeroSub').textContent = `Герой: ${heroObj.name}`;
+    const bLogo = document.querySelector('.brand-logo');
+    if (bLogo) bLogo.innerHTML = heroAvatarSvg(heroObj.id, 30);
+    const lBadge = document.querySelector('.landing-badge');
+    if (lBadge) lBadge.innerHTML = heroAvatarSvg(heroObj.id, 42);
+    const hCardIco = document.querySelector('#landingHangarBtn .card-ico');
+    if (hCardIco) hCardIco.innerHTML = heroAvatarSvg(heroObj.id, 34);
     $('landingQuizSub').textContent = `${L.QUIZ.length} задач · рекорд ${save.quizBest}/${L.QUIZ.length}`;
     $('lpText').textContent = done > 0 ? `Станций активировано: ${done} из ${L.LEVELS.length}` : 'Твой путь программиста начинается здесь';
     $('lpStars').textContent = `${totalStars} / ${L.LEVELS.length * 3} ★`;
@@ -2106,8 +2543,39 @@
 
     $('zoomInBtn').onclick = () => game3D && game3D.zoom(0.84);
     $('zoomOutBtn').onclick = () => game3D && game3D.zoom(1.18);
+    $('navToggleBtn').onclick = () => {
+      closeStagePopovers();
+      setNavPad(!navPadOpen);
+      Audio.fx('click');
+    };
+    $('navCloseBtn').onclick = () => { setNavPad(false); Audio.fx('click'); };
+    $('navUpBtn').onclick = () => game3D && game3D.panBy(0, 1);
+    $('navDownBtn').onclick = () => game3D && game3D.panBy(0, -1);
+    $('navLeftBtn').onclick = () => game3D && game3D.panBy(-1, 0);
+    $('navRightBtn').onclick = () => game3D && game3D.panBy(1, 0);
+    $('navFitBtn').onclick = () => { game3D && game3D.resetCamera(); Audio.fx('click'); };
+    $('navBotBtn').onclick = () => {
+      const bot = robots[activeRobot] || robots[0];
+      if (game3D && bot) game3D.focusOn(bot.x, bot.z);
+      Audio.fx('click');
+    };
     $('resetCamBtn').onclick = () => { game3D && game3D.resetCamera(); Audio.fx('click'); };
     $('hintBtn').onclick = () => { closeStagePopovers(); openHintModal(); };
+
+    const SPEEDS = [0.7, 1, 1.8, 2.5];
+    const syncSpeedBtn = () => {
+      const btn = $('speedQuickBtn');
+      if (btn) btn.textContent = `${save.settings.speed}×`;
+    };
+    syncSpeedBtn();
+    $('speedQuickBtn').onclick = () => {
+      const i = SPEEDS.indexOf(save.settings.speed);
+      save.settings.speed = SPEEDS[(i + 1) % SPEEDS.length];
+      persist();
+      syncSpeedBtn();
+      Audio.fx('click');
+      toast(`Скорость роботов: ${save.settings.speed}×`);
+    };
     $('lightBtn').onclick = () => {
       if (!game3D) return;
       const ph = game3D.setPhase(game3D.phaseIndex + 1);
@@ -2155,6 +2623,7 @@
       renderWorkspace();
       setStatus('ready', `Карта ${mapVariant + 1}: кристаллы и модули поменялись!`);
       Audio.fx('click');
+      advanceTutorial('variant');
     };
 
     document.querySelectorAll('#scopeTabs .scope-tab').forEach((btn) => {
@@ -2164,6 +2633,7 @@
         renderWorkspace();
         renderPalette();
         syncControls();
+        advanceTutorial('scope:' + editorScope);
       };
     });
 

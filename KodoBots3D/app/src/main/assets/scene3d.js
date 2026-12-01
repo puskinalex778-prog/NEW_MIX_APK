@@ -123,7 +123,7 @@
       this.scene = new THREE.Scene();
       this.scene.fog = new THREE.FogExp2(0xdbeafe, 0.0042);
 
-      this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 240);
+      this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 360);
       this.renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
@@ -142,11 +142,13 @@
       this.controls = new THREE.OrbitControls(this.camera, canvas);
       this.controls.enableDamping = true;
       this.controls.dampingFactor = 0.08;
-      this.controls.enablePan = false;
-      this.controls.minPolarAngle = Math.PI / 6;
-      this.controls.maxPolarAngle = Math.PI * 0.45;
+      this.controls.enablePan = !this.hero;
+      this.controls.screenSpacePanning = false;
+      this.controls.panSpeed = 0.85;
+      this.controls.minPolarAngle = Math.PI / 7;
+      this.controls.maxPolarAngle = Math.PI * 0.46;
       this.controls.rotateSpeed = 0.6;
-      this.controls.zoomSpeed = 0.75;
+      this.controls.zoomSpeed = 0.78;
       this.controls.touches.ONE = THREE.TOUCH.ROTATE;
       this.controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
       this.controls.autoRotate = this.hero;
@@ -557,6 +559,15 @@
       this.rows = grid.length;
       const ts = this.tileSize;
       const b = biome || window.KodoLevels.BIOMES[0];
+      const maxSpan = Math.max(this.cols, this.rows) * ts;
+      const shHalf = Math.max(24, maxSpan * 0.78);
+      this.sun.shadow.camera.left = -shHalf;
+      this.sun.shadow.camera.right = shHalf;
+      this.sun.shadow.camera.top = shHalf;
+      this.sun.shadow.camera.bottom = -shHalf;
+      this.sun.shadow.camera.far = Math.max(85, maxSpan * 2.5);
+      this.sun.shadow.camera.updateProjectionMatrix();
+      const tileRot = (xx, zz) => ((level.rotations && level.rotations[`${xx},${zz}`]) || 0) * (Math.PI / 2);
 
       const deck1 = this.mat(b.deck, { roughness: b.id === 'glacier' ? 0.22 : 0.5, metalness: b.id === 'glacier' ? 0.22 : 0.14 });
       const deck2 = this.mat(b.deck2, { roughness: b.id === 'glacier' ? 0.25 : 0.54, metalness: 0.14 });
@@ -659,6 +670,7 @@
           // Biome-styled Obstacle (R)
           if (type === 'R') {
             const rg = this.group(g, 0, 0.08, 0);
+            rg.rotation.y = tileRot(x, z);
             if (b.id === 'jungle') {
               // Glowing alien bio-mushroom pillar!
               this.mesh(this.geo(new THREE.CylinderGeometry(0.14, 0.22, 0.75, 8)), this.mat(0x4d7c0f), rg, 0, 0.36, 0);
@@ -748,8 +760,10 @@
           // Power Console Switch (K)
           if (type === 'K') {
             const kg = this.group(g, 0, 0.08, 0);
+            kg.rotation.y = tileRot(x, z);
             this.mesh(this.geo(new THREE.CylinderGeometry(0.48, 0.54, 0.12, 6)), darkSteel, kg, 0, 0.06, 0);
             this.mesh(this.geo(new THREE.CylinderGeometry(0.34, 0.34, 0.05, 6)), amberMat, kg, 0, 0.13, 0);
+            this.mesh(this.geo(new THREE.BoxGeometry(0.24, 0.28, 0.12)), darkSteel, kg, 0, 0.2, 0.32);
             const sp = badgeSprite('⚡', '#d97706');
             sp.position.set(0, 1.15, 0);
             sp.scale.set(0.65, 0.65, 0.65);
@@ -760,6 +774,7 @@
           // Laser Gate (X)
           if (type === 'X') {
             const xg = this.group(g, 0, 0.08, 0);
+            xg.rotation.y = tileRot(x, z);
             for (const dx of [-0.56, 0.56]) {
               this.mesh(this.geo(new THREE.CylinderGeometry(0.09, 0.12, 1.15, 8)), darkSteel, xg, dx, 0.58, 0);
               this.mesh(this.geo(new THREE.SphereGeometry(0.11, 10, 8)), laserMat, xg, dx, 1.18, 0);
@@ -782,6 +797,7 @@
                 ? { col: 0x38bdf8, em: 0x0284c7, num: '2', bg: '#0284c7' }
                 : { col: 0x34d399, em: 0x059669, num: '3', bg: '#059669' };
             const pg = this.group(g, 0, 0.08, 0);
+            pg.rotation.y = tileRot(x, z);
             const pMat = this.mat(cfg.col, { emissive: cfg.em, emissiveIntensity: 0.6, roughness: 0.22, metalness: 0.42 });
             this.mesh(this.geo(new THREE.CylinderGeometry(0.48, 0.54, 0.14, 16)), darkSteel, pg, 0, 0.07, 0);
             const ring1 = this.mesh(this.geo(new THREE.TorusGeometry(0.46, 0.05, 10, 28)), pMat, pg, 0, 0.62, 0);
@@ -1005,6 +1021,39 @@
       this.controls.update();
     }
 
+    panBy(rightSteps, forwardSteps) {
+      if (!this.cols) return;
+      const forward = new THREE.Vector3();
+      this.camera.getWorldDirection(forward);
+      forward.y = 0;
+      if (forward.lengthSq() < 0.001) forward.set(0, 0, -1);
+      forward.normalize();
+      const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+      const step = this.tileSize * 1.65;
+      const delta = right.multiplyScalar(rightSteps * step).add(forward.multiplyScalar(forwardSteps * step));
+      const maxX = (this.cols * this.tileSize) * 0.55;
+      const maxZ = (this.rows * this.tileSize) * 0.55;
+      const nextTarget = this.controls.target.clone().add(delta);
+      nextTarget.x = Math.max(-maxX, Math.min(maxX, nextTarget.x));
+      nextTarget.z = Math.max(-maxZ, Math.min(maxZ, nextTarget.z));
+      const applied = nextTarget.clone().sub(this.controls.target);
+      this.controls.target.add(applied);
+      this.camera.position.add(applied);
+      this.controls.update();
+    }
+
+    focusOn(gx, gz) {
+      if (!this.cols) return;
+      const p = this.pos(gx, gz);
+      const nextTarget = new THREE.Vector3(p.x, 0.2, p.z);
+      const offset = this.camera.position.clone().sub(this.controls.target);
+      const maxDist = Math.min(offset.length(), Math.max(12, this.tileSize * 7));
+      offset.setLength(maxDist);
+      this.controls.target.copy(nextTarget);
+      this.camera.position.copy(nextTarget).add(offset);
+      this.controls.update();
+    }
+
     pick(clientX, clientY) {
       const r = this.canvas.getBoundingClientRect();
       this.pointer.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
@@ -1100,7 +1149,7 @@
       const { level, grid, biome, robots, activeRobot, anim, completed, running, motion, levelId, heroSkin } = state;
       const rCnt = robots.length;
       const lKey = `${this.hero ? 'hero' : levelId}-${biome.id}-${grid[0].length}x${grid.length}-${rCnt}`;
-      const gKey = JSON.stringify(grid);
+      const gKey = JSON.stringify(grid) + JSON.stringify(level.rotations || {});
 
       if (gKey !== this.key || lKey !== this.levelKey) {
         const camDirty = lKey !== this.levelKey;

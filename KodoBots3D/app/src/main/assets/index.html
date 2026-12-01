@@ -58,10 +58,27 @@
           <div class="cam-menu" id="camMenu">
             <button class="float-btn" id="zoomInBtn" type="button" title="Приблизить" aria-label="Приблизить">＋</button>
             <button class="float-btn" id="zoomOutBtn" type="button" title="Отдалить" aria-label="Отдалить">−</button>
+            <button class="float-btn" id="navToggleBtn" type="button" title="Навигация по карте (показать/скрыть)" aria-label="Навигация по карте">🧭</button>
             <button class="float-btn" id="lightBtn" type="button" title="Сменить освещение" aria-label="Сменить освещение">☀</button>
             <button class="float-btn" id="resetCamBtn" type="button" title="Сбросить камеру" aria-label="Сбросить камеру">⟳</button>
           </div>
           <button class="float-btn hint-btn" id="hintBtn" type="button" title="Подсказка" aria-label="Подсказка">💡</button>
+        </div>
+
+        <!-- COLLAPSIBLE 3D MAP NAVIGATION PAD (for large 16x16..24x24 stations) -->
+        <div class="nav-pad hidden" id="navPad" aria-label="Навигация по карте">
+          <div class="nav-pad-head">
+            <span>🧭 Навигация</span>
+            <button class="nav-close" id="navCloseBtn" type="button" aria-label="Скрыть навигацию">×</button>
+          </div>
+          <div class="nav-pad-grid">
+            <button type="button" id="navFitBtn" title="Вся станция">⤢</button>
+            <button type="button" id="navUpBtn" title="Вверх">▲</button>
+            <button type="button" id="navBotBtn" title="К роботу">🎯</button>
+            <button type="button" id="navLeftBtn" title="Влево">◀</button>
+            <button type="button" id="navDownBtn" title="Вниз">▼</button>
+            <button type="button" id="navRightBtn" title="Вправо">▶</button>
+          </div>
         </div>
 
         <div class="objectives" id="objectives" aria-label="Задачи миссии"></div>
@@ -72,39 +89,44 @@
 
       <!-- RIGHT / BOTTOM: CODING WORKBENCH -->
       <section class="code-panel" aria-label="Редактор алгоритма">
-        <div class="special-bars" id="specialBars">
-          <div class="robot-tabs hidden" id="robotTabs" role="group" aria-label="Выбор робота"></div>
-          <button class="variant-btn hidden" id="variantBtn" type="button">
-            <span>🔀 Карта 1 / 2 · переключить датчики</span>
-          </button>
+        <div class="code-head-fixed">
+          <div class="special-bars" id="specialBars">
+            <div class="robot-tabs hidden" id="robotTabs" role="group" aria-label="Выбор робота"></div>
+            <button class="variant-btn hidden" id="variantBtn" type="button">
+              <span>🔀 Карта 1 / 2 · переключить датчики</span>
+            </button>
+          </div>
+
+          <div class="editor-header">
+            <div class="scope-tabs" id="scopeTabs" role="tablist">
+              <button class="scope-tab active" id="tabMain" type="button" data-scope="main">Блоки</button>
+              <button class="scope-tab hidden" id="tabFn1" type="button" data-scope="fn1">ƒ F1</button>
+              <button class="scope-tab hidden" id="tabFn2" type="button" data-scope="fn2">ƒ F2</button>
+              <button class="scope-tab" id="tabCode" type="button" data-scope="code">&lt;/&gt; Python</button>
+            </div>
+            <div class="editor-meta">
+              <span class="block-counter" id="blockCounter">0 / 10</span>
+              <button class="mini-btn" id="undoBtn" type="button" title="Удалить последний блок" aria-label="Отменить последний блок">⌫</button>
+              <button class="mini-btn" id="clearBtn" type="button" title="Очистить" aria-label="Очистить">🗑</button>
+            </div>
+          </div>
+
+          <div class="req-strip hidden" id="reqStrip"></div>
         </div>
 
-        <div class="editor-header">
-          <div class="scope-tabs" id="scopeTabs" role="tablist">
-            <button class="scope-tab active" id="tabMain" type="button" data-scope="main">Блоки</button>
-            <button class="scope-tab hidden" id="tabFn1" type="button" data-scope="fn1">ƒ F1</button>
-            <button class="scope-tab hidden" id="tabFn2" type="button" data-scope="fn2">ƒ F2</button>
-            <button class="scope-tab" id="tabCode" type="button" data-scope="code">&lt;/&gt; Python</button>
-          </div>
-          <div class="editor-meta">
-            <span class="block-counter" id="blockCounter">0 / 10</span>
-            <button class="mini-btn" id="undoBtn" type="button" title="Удалить последний блок" aria-label="Отменить последний блок">⌫</button>
-            <button class="mini-btn" id="clearBtn" type="button" title="Очистить" aria-label="Очистить">🗑</button>
-          </div>
+        <div class="code-scroll-body" id="codeScrollBody">
+          <div class="workspace" id="workspace" aria-label="Список блоков алгоритма"></div>
+          <div class="code-view hidden" id="codeView" aria-label="Предпросмотр кода Python"></div>
+
+          <div class="status-bar" id="statusBar" role="status" aria-live="polite"></div>
+
+          <div class="palette" id="palette" aria-label="Палитра команд"></div>
         </div>
-
-        <div class="req-strip hidden" id="reqStrip"></div>
-
-        <div class="workspace" id="workspace" aria-label="Список блоков алгоритма"></div>
-        <div class="code-view hidden" id="codeView" aria-label="Предпросмотр кода Python"></div>
-
-        <div class="status-bar" id="statusBar" role="status" aria-live="polite"></div>
-
-        <div class="palette" id="palette" aria-label="Палитра команд"></div>
 
         <div class="exec-dock">
           <button class="dock-icon" id="resetBtn" type="button" title="Вернуть на старт" aria-label="На старт">↺</button>
           <button class="dock-icon" id="stepBtn" type="button" title="Пошаговая отладка" aria-label="Один шаг">▷</button>
+          <button class="dock-speed" id="speedQuickBtn" type="button" title="Скорость выполнения" aria-label="Скорость">1×</button>
           <button class="dock-run" id="runBtn" type="button">▶ Запустить</button>
         </div>
       </section>
