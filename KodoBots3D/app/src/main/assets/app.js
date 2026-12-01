@@ -1998,21 +1998,23 @@
     const bar = $('workshopBar');
     bar.classList.remove('hidden');
     bar.replaceChildren();
+    const deckSvg = '<svg class="ws-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/><path d="M2 10h16M10 2v16" stroke="#38bdf8" stroke-width="1.2"/><circle cx="5.2" cy="5.2" r="1" fill="#0369a1"/><circle cx="14.8" cy="5.2" r="1" fill="#0369a1"/><circle cx="5.2" cy="14.8" r="1" fill="#0369a1"/><circle cx="14.8" cy="14.8" r="1" fill="#0369a1"/></svg>';
+    const rockSvg = '<svg class="ws-ico" viewBox="0 0 20 20" aria-hidden="true"><polygon points="3,16 6,6 11,3 16,7 18,15 12,17" fill="#64748b" stroke="#334155" stroke-width="1.3" stroke-linejoin="round"/><polygon points="6,6 11,3 13,10 8,12" fill="#94a3b8"/><polygon points="13,10 16,7 18,15 12,17" fill="#475569"/></svg>';
     const brushes = [
-      ['.', '⬜ Палуба'],
-      ['W', '🌌 Космос'],
-      ['C', '◆ Кристалл'],
-      ['S', '☀ Модуль'],
-      ['R', '🪨 Скала'],
-      ['T', '🌀 Телепорт'],
-      ['K', '⚡ Пульт'],
-      ['X', '🚧 Лазер'],
-      ['B', '◎ Портал'],
-      ['start', '🤖 Старт'],
-      ['rotate', '🔄 Повернуть'],
-      ['erase', '🧹 Ластик'],
+      ['.', `${deckSvg}<span>Палуба</span>`],
+      ['W', '<span>🌌 Космос</span>'],
+      ['C', '<span>◆ Кристалл</span>'],
+      ['S', '<span>☀ Модуль</span>'],
+      ['R', `${rockSvg}<span>Скала</span>`],
+      ['T', '<span>🌀 Телепорт</span>'],
+      ['K', '<span>⚡ Пульт</span>'],
+      ['X', '<span>🚧 Лазер</span>'],
+      ['B', '<span>◎ Портал</span>'],
+      ['start', '<span>🤖 Старт</span>'],
+      ['rotate', '<span>🔄 Повернуть</span>'],
+      ['erase', '<span>🧹 Ластик</span>'],
     ];
-    const currentBrushLabel = (brushes.find(([v]) => v === brush) || brushes[0])[1];
+    const currentBrushHtml = (brushes.find(([v]) => v === brush) || brushes[0])[1];
 
     if (workshopMenuOpen) {
       const pop = document.createElement('div');
@@ -2032,10 +2034,10 @@
 
       const grid = document.createElement('div');
       grid.className = 'ws-brush-grid';
-      brushes.forEach(([v, lbl]) => {
+      brushes.forEach(([v, html]) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = lbl;
+        b.innerHTML = html;
         b.className = brush === v ? 'selected' : '';
         b.onclick = () => {
           brush = v;
@@ -2121,7 +2123,7 @@
 
       const fillDeck = document.createElement('button');
       fillDeck.type = 'button';
-      fillDeck.textContent = '🟦 Очистить';
+      fillDeck.textContent = '✨ Очистить';
       fillDeck.onclick = () => {
         pushWorkshopUndo();
         const n = level.grid.length;
@@ -2175,7 +2177,7 @@
     togglePill.id = 'wsToggleBtn';
     togglePill.className = 'ws-pill-btn' + (workshopMenuOpen ? ' open' : '');
     togglePill.setAttribute('aria-expanded', String(workshopMenuOpen));
-    togglePill.textContent = `🎨 ${currentBrushLabel} ${workshopMenuOpen ? '▴' : '▾'}`;
+    togglePill.innerHTML = `<span>🎨</span>${currentBrushHtml}<span>${workshopMenuOpen ? '▴' : '▾'}</span>`;
     togglePill.onclick = () => {
       const opening = !workshopMenuOpen;
       closeStagePopovers();
@@ -2213,7 +2215,7 @@
         Audio.fx('turn');
         return;
       }
-      toast('Повернуть можно: Лазер 🚧, Пульт ⚡, Портал ◎, Скалу 🪨 и Старт 🤖.');
+      toast('Повернуть можно: Лазер 🚧, Пульт ⚡, Портал ◎, Скалу ⛰ и Старт 🤖.');
       return;
     }
 
